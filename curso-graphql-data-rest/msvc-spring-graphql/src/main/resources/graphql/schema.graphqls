@@ -1,0 +1,32 @@
+type Query{
+    listarCuentas: [CuentaBancaria]
+    cuentaBancariaPorId(id:String): CuentaBancaria
+    listarClientes: [Cliente]
+}
+
+type Mutation{
+    agregarCuenta(cuentaBancaria:CuentaBancariaDTO): CuentaBancaria,
+    actualizarCuenta(id:String, cuentaBancaria:CuentaBancariaDTO): CuentaBancaria,
+    eliminarCuenta(id:String):String
+}
+
+type CuentaBancaria{
+    id: String,
+    fechaCreacion:String,
+    balance:Float,
+    divisa: String,
+    tipoCuenta: String,
+    cliente:Cliente
+}
+
+type Cliente{
+    id: ID,
+    nombre: String,
+    cuentasBancarias: [CuentaBancaria]
+}
+
+input CuentaBancariaDTO{
+    balance:Float,
+    divisa: String,
+    tipoCuenta: String
+}
